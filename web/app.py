@@ -809,7 +809,7 @@ def chat():
     def generate():
         client = ac.Anthropic(api_key=ANTHROPIC_API_KEY)
         with client.messages.stream(
-            model='claude-sonnet-4-6',
+            model='claude-sonnet-5-5',
             max_tokens=1024,
             system=system_prompt,
             messages=[{'role': 'user', 'content': user_message}],

@@ -124,7 +124,7 @@ Scheduled practitioner reminder: patient, date, reason, notes, completed flag.
 ## AI Chat Integration
 
 **Library:** `anthropic` SDK, streaming via SSE
-**Model:** `claude-sonnet-4-6`
+**Model:** `claude-sonnet-5-5`
 **Context engine:** Builds a system prompt from:
 - Practitioner role description
 - Current patient context (if `patient_id` passed)
@@ -132,7 +132,7 @@ Scheduled practitioner reminder: patient, date, reason, notes, completed flag.
 - Last check-in summary (habit %, avg symptom score)
 
 **Frontend:** `chat_panel.html` partial, floating FAB on all pages.
-**API Key:** `ANTHROPIC_API_KEY` in `.env`
+**API Key:** `ANTHROPIC_API_KEY` in `.env` (shared secret `Demo-Apps-Share-API-Key` in Azure Key Vault `kv-demo-apps-shared`)
 
 ---
 
@@ -210,7 +210,7 @@ Key component classes: `.card`, `.kpi-card`, `.kpi-grid`, `.data-table`, `.badge
 
 ```
 SECRET_KEY=                    # Flask session secret
-ANTHROPIC_API_KEY=sk-ant-...   # Claude API key
+ANTHROPIC_API_KEY=             # Shared key: Key Vault kv-demo-apps-shared, secret Demo-Apps-Share-API-Key
 MAIL_SERVER=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USE_TLS=True
